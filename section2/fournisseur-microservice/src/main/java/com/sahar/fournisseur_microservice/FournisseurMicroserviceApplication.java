@@ -1,0 +1,27 @@
+package com.sahar.fournisseur_microservice;
+
+import com.sahar.fournisseur_microservice.entities.Fournisseur;
+import com.sahar.fournisseur_microservice.repos.FournisseurRepository;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+
+@SpringBootApplication
+public class FournisseurMicroserviceApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(FournisseurMicroserviceApplication.class, args);
+    }
+
+    // Ajouter un fournisseur au démarrage
+    @Bean
+    CommandLineRunner commandLineRunner(FournisseurRepository fournisseurRepository) {
+        return args -> {
+            fournisseurRepository.save(Fournisseur.builder()
+                    .nomFour("OpticVision")
+                    .adresse("Tunis, Avenue Habib Bourguiba")
+                    .build());
+        };
+    }
+}
